@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Red Dots: sky viewer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='4' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button id="menu" class="icon" aria-label="Show filters" title="Filters">☰</button>
+  <h1><i></i>Little Red Dots</h1>
+  <nav id="tabs" role="tablist">
+    <button data-v="sky" role="tab">Sky</button><button data-v="plots" role="tab">Plots</button><button data-v="gallery" role="tab">Gallery</button><button data-v="spectra" role="tab">Spectra</button><button data-v="compare" role="tab">Compare<b id="cmpn"></b></button><button data-v="project" role="tab">Project</button>
+  </nav>
+  <div id="find"><input id="q" type="search" placeholder="Name, field or coordinates" autocomplete="off" spellcheck="false" aria-label="Search"><div id="hits" hidden></div></div>
+  <button id="tourb" class="btn">Tour</button>
+</header>
+<main id="main">
+  <aside id="rail">
+    <div id="count"><b id="cn"></b><span id="ct"></span><button id="reset" class="link" hidden>Reset</button></div>
+    <div id="hists"></div>
+    <section><h2>Redshift quality</h2><div id="fzq" class="opts"></div></section>
+    <section><h2>Must have</h2><div id="fhas" class="opts"></div></section>
+    <section><h2>Field</h2><div id="ffd" class="opts"></div></section>
+    <section class="last"><label class="chk"><input type="checkbox" id="allen">Include stars, duplicates and non-sources</label><button id="csv" class="btn">Export selection as CSV</button></section>
+  </aside>
+  <div id="stage">
+    <section id="v-sky" class="view">
+      <canvas id="map" tabindex="0" aria-label="Sky map. Drag to move, scroll to zoom, click a Little Red Dot to open it."></canvas>
+      <div id="maptools"><button id="zin" title="Zoom in (+)" aria-label="Zoom in">+</button><button id="zout" title="Zoom out (−)" aria-label="Zoom out">−</button><button id="home" title="Whole sky (0)" aria-label="Whole sky">◯</button><button id="trings" title="Rings around LRDs (m)" aria-pressed="true">Rings</button><button id="tnames" title="Names (n)" aria-pressed="false">Names</button><button id="tgrid" title="Coordinate grid (g)" aria-pressed="true">Grid</button></div>
+      <div id="legend"><label>Color <select id="color"></select></label><div id="lg"></div></div>
+      <div id="read"></div>
+      <div id="tour" hidden></div>
+    </section>
+    <section id="v-plots" class="view" hidden><div class="bar"><label>Across <select id="px"></select></label><button id="pswap" class="btn" title="Swap axes" aria-label="Swap axes">⇄</button><label>Up <select id="py"></select></label><label>Color <select id="pc"></select></label><span id="pn" class="mut"></span><button id="pclr" class="btn" hidden>Clear box</button></div><canvas id="scatter" aria-label="Scatter plot of the selected quantities"></canvas><p class="hint">Drag a box to select LRDs everywhere. Click a point to open it.</p></section>
+    <section id="v-gallery" class="view" hidden><div class="bar"><label>Sort by <select id="gs"></select></label><button id="gdir" class="btn"></button><span class="seg" id="gmode"><button data-m="img" aria-pressed="true">Images</button><button data-m="tab" aria-pressed="false">Table</button></span><label id="gsz">Size <input id="gsize" type="range" min="90" max="260" value="150"></label></div><div id="grid"></div></section>
+    <section id="v-spectra" class="view" hidden><div class="bar"><span class="seg" id="sframe"><button data-m="o" aria-pressed="true">Observed</button><button data-m="r" aria-pressed="false">Rest frame</button></span><span id="sn" class="mut"></span></div><div id="stackbox"><canvas id="stack" aria-label="Prism spectra stacked by redshift"></canvas></div></section>
+    <section id="v-compare" class="view" hidden></section>
+    <section id="v-project" class="view" hidden></section>
+  </div>
+  <aside id="panel" hidden aria-label="Selected LRD"></aside>
+</main>
+<div id="tip" hidden></div>
+<script src="data/catalog.js"></script>
+<script src="data/stack.js"></script>
+<script src="sky/index.js"></script>
+<script src="core.js"></script>
+<script src="map.js"></script>
+<script src="panels.js"></script>
+<script src="plots.js"></script>
+</body>
+</html>
