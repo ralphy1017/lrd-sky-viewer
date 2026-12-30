@@ -5,7 +5,7 @@ An interactive map of 1,317 Little Red Dots observed with JWST: color images, SE
 **Open it: https://ralphy1017.github.io/lrd-sky-viewer/**
 
 - **Sky:** drag to move, scroll or pinch to zoom, click a field name to go there, click a circle to open the LRD.
-- **Other tabs:** plots, gallery, stacked spectra, comparison of up to four LRDs, project overview.
+- **Other tabs:** plots, gallery, stacked spectra, project overview.
 - **Search:** name, field or coordinates.
 
 ## Good to know

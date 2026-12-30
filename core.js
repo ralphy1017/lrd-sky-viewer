@@ -44,9 +44,9 @@ function legend(box, c) {
 }
 
 /* state and filters */
-const S = { view: "sky", sel: null, color: "zq", cmp: [], sort: "z", dir: -1, rings: 1, names: 0, grid: 1, tour: -1 };
+const S = { view: "sky", sel: null, color: "zq", sort: "z", dir: -1, rings: 1, names: 0, grid: 1, tour: -1 };
 const F = { r: {}, zq: new Set(), fd: new Set(), has: new Set(), all: 0, box: null };
-const HAS = { prism: ["Prism", r => r.npr > 0], grating: ["Grating", r => r.ngr > 0], ifu: ["IFU", r => r.nif > 0], miri: ["MIRI detection", r => r.nmi > 0], broad: ["Broad Hα", r => r.fwb != null], abs: ["Hα absorption", r => r.abs > 0], lens: ["Magnified > 1.5×", r => r.mu > 1.5], comp: ["Several images or parts", r => r.ncomp > 1] };
+const HAS = { prism: ["Prism", r => r.npr > 0], grating: ["Grating", r => r.ngr > 0], ifu: ["IFU", r => r.nif > 0], miri: ["MIRI detection", r => r.nmi > 0], muse: ["MUSE", r => r.nmu > 0], hst: ["HST detection", r => r.hs == 2], xray: ["X-ray detection", r => r.xr == 2], alma: ["ALMA detection", r => r.al_ == 2], radio: ["Radio detection", r => r.ra_ == 2], broad: ["Broad Hα", r => r.fwb != null], abs: ["Hα absorption", r => r.abs > 0], lens: ["Magnified > 1.5×", r => r.mu > 1.5], comp: ["Several images or parts", r => r.ncomp > 1] };
 const TEST = {
   en: r => F.all || r.en == "ok", zq: r => !F.zq.size || F.zq.has(r.zq), fd: r => !F.fd.size || F.fd.has(r.fd), has: r => [...F.has].every(k => HAS[k][1](r)), box: r => !F.box || F.box.has(r.id)
 };
@@ -63,8 +63,8 @@ function step(k) { if (!LIST.length) return; const i = LIST.findIndex(r => r.id 
 
 /* the address keeps the state, so a copied link opens the same view */
 let hashT; const HX = { get: () => ({}), set: () => {} };
-function hash() { clearTimeout(hashT); hashT = setTimeout(() => { const p = new URLSearchParams(HX.get()); if (S.view != "sky") p.set("v", S.view); if (S.sel) p.set("o", S.sel); if (S.color != "zq") p.set("c", S.color); if (S.cmp.length) p.set("cmp", S.cmp.join("~")); for (const k of ["zq", "fd", "has"]) if (F[k].size) p.set(k, [...F[k]].join("~")); for (const k in F.r) p.set("r." + k, F.r[k].map(v => +v.toPrecision(5)).join("~")); if (F.all) p.set("all", 1); try { history.replaceState(null, "", "#" + p); } catch (e) { } }, 250); }
-function unhash() { const p = new URLSearchParams(location.hash.slice(1)); for (const k of ["zq", "fd", "has"]) if (p.has(k)) F[k] = new Set(p.get(k).split("~")); for (const [k, v] of p) if (k.startsWith("r.") && Q[k.slice(2)]) F.r[k.slice(2)] = v.split("~").map(Number); if (p.get("all")) F.all = 1; if (COLORS[p.get("c")]) S.color = p.get("c"); if (p.get("cmp")) S.cmp = p.get("cmp").split("~").filter(i => BY[i]); return p; }
+function hash() { clearTimeout(hashT); hashT = setTimeout(() => { const p = new URLSearchParams(HX.get()); if (S.view != "sky") p.set("v", S.view); if (S.sel) p.set("o", S.sel); if (S.color != "zq") p.set("c", S.color); for (const k of ["zq", "fd", "has"]) if (F[k].size) p.set(k, [...F[k]].join("~")); for (const k in F.r) p.set("r." + k, F.r[k].map(v => +v.toPrecision(5)).join("~")); if (F.all) p.set("all", 1); try { history.replaceState(null, "", "#" + p); } catch (e) { } }, 250); }
+function unhash() { const p = new URLSearchParams(location.hash.slice(1)); for (const k of ["zq", "fd", "has"]) if (p.has(k)) F[k] = new Set(p.get(k).split("~")); for (const [k, v] of p) if (k.startsWith("r.") && Q[k.slice(2)]) F.r[k.slice(2)] = v.split("~").map(Number); if (p.get("all")) F.all = 1; if (COLORS[p.get("c")]) S.color = p.get("c"); return p; }
 
 /* tooltip */
 function tip(x, y, h) { const t = $("tip"); if (!h) { t.hidden = true; return; } t.innerHTML = h; t.hidden = false; const w = t.offsetWidth, g = t.offsetHeight; t.style.left = Math.max(4, x + 16 + w > innerWidth ? x - w - 12 : x + 16) + "px"; t.style.top = Math.max(4, Math.min(innerHeight - g - 6, y + 12)) + "px"; }
